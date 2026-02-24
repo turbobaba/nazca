@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Sưu Tập - ÁNH</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        /* LỚP 1: ẢNH NỀN LÀM MỜ */
+        .bg-blur {
+            position: fixed;
+            /* Tràn viền ra ngoài 1 chút để viền mờ không bị hở màu trắng */
+            top: -20px; left: -20px; right: -20px; bottom: -20px; 
+            
+            /* THAY TÊN ẢNH NỀN CỦA BẠN VÀO ĐÂY */
+            background-image: url('z7559511745674_68881a100a511046d6d42e4ce312bba6.jpg'); 
+            background-size: cover;
+            background-position: center;
+            
+            /* Hiệu ứng làm mờ ảnh nền */
+            filter: blur(15px); 
+            z-index: -2;
+        }
+
+        /* LỚP 2: LỚP PHỦ TRẮNG (Giúp làm dịu ảnh nền để chữ dễ đọc hơn) */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.65);
+            z-index: -1;
+        }
+
+        /* KHỐI CHỨA 3 ẢNH PHÍA TRƯỚC */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Khoảng cách giữa các khối */
+        }
+
+        /* Bố cục từng hàng (Ảnh + Chữ bên cạnh) */
+        .item-row {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85); /* Hiệu ứng nền trắng hơi trong suốt */
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            gap: 30px;
+            transition: transform 0.4s ease;
+        }
+
+        .item-row:hover {
+            transform: translateY(-8px); /* Hiệu ứng nảy lên nhẹ khi di chuột */
+        }
+
+        /* 3 ẢNH KÍCH THƯỚC BẰNG NHAU (Vuông) */
+        .item-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            background-color: #000; /* Nền đen chờ load ảnh */
+            border-radius: 8px;
+            flex-shrink: 0; /* Đảm bảo ảnh không bị bóp méo */
+        }
+
+        /* Phần văn bản mô tả */
+        .item-text {
+            flex: 1;
+        }
+
+        .item-text h2 {
+            font-size: 22px;
+            color: rgb(179, 33, 57); /* Đỏ đô quen thuộc của bạn */
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .item-text p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        /* Responsive: Tự động xếp thành cột dọc khi xem trên điện thoại */
+        @media (max-width: 768px) {
+            .item-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .item-img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                aspect-ratio: 1/1; /* Giữ tỷ lệ vuông */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        
+        <div class="item-row">
+            <img src="z7155125075330_e6596f1572f5a293abbe0772638faa5c.jpg" alt="Ảnh 1" class="item-img">
+            <div class="item-text">
+                <h2>Cảm Hứng Khởi Nguyên</h2>
+                <p>Khám phá bộ sưu tập đầu tiên mang âm hưởng từ những đường nét cổ điển. Hình ảnh được đặt cạnh đoạn mô tả này luôn được giữ nguyên tỷ lệ vuông (250x250px) để tạo sự đồng bộ tuyệt đối.</p>
+            </div>
+        </div>
+
+        <div class="item-row">
+            <img src="z7155127210381_70f55bb65a930a0697d6285dca30fdfd.jpg" alt="Ảnh 2" class="item-img">
+            <div class="item-text">
+                <h2>Dấu Ấn Thời Gian</h2>
+                <p>Mỗi chi tiết đều được chăm chút tỉ mỉ. Lớp nền mờ phía sau không chỉ làm nổi bật hình ảnh sản phẩm mà còn tạo ra chiều sâu không gian, mang lại cảm giác nghệ thuật và tinh tế.</p>
+            </div>
+        </div>
+
+        <div class="item-row">
+            <img src="z7155127200378_c7f733210a2bda986c927ed962b0028e.jpg" alt="Ảnh 3" class="item-img">
+            <div class="item-text">
+                <h2>Tinh Hoa Hội Tụ</h2>
+                <p>Tương phản nhưng hòa hợp. Ba khối nội dung được sắp xếp thẳng hàng, rõ ràng. Bạn có thể thay đoạn chữ này thành thông tin chi tiết của sản phẩm để thu hút sự chú ý của người xem.</p>
+            </div>
+        </div>
+
+          <h1 style="right: 30px;"><a href="tạm xài.html" style="text-decoration: none; color: rgb(179, 33, 57);">TRANG CHỦ</a></h1>
+
+    </div>
+    
+
+</body>
+</html>
